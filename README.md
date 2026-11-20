@@ -67,6 +67,18 @@ Published = marker position in the PDF converted to axis units; generated = the 
 <tr><td>St7</td><td>24</td><td>-0.2590</td><td>-0.2590</td><td>+0.3259</td><td>+0.3260</td></tr>
 </table>
 
+## Figure overlays
+
+Red ring: a published marker the generator reproduces. Black `+`: the generated value, at the marker's real and imaginary position. Grey ring: a marker that is not reproduced (none in this figure; `python make_overlays.py`).
+
+![Figure 5: 168 of 168 points reproduced](overlays/figure_5_overlay.png)
+
+Figure 5 of Hu et al. 2024 (CC BY 4.0), with markers added.
+
+![Figure 5, panel St5 close-up: 24 of 24 points reproduced](overlays/figure_5_zoom_st5.png)
+
+Figure 5 of Hu et al. 2024 (CC BY 4.0), with markers added (close-up of panel St5).
+
 ## Supporting observations (`python checks.py`)
 
 1. **Noise of the PDF.** The axis tick marks lie on an exact grid but deviate from a straight line by up to 0.0017 pt (8.6e-05 axis units) on the real axis and 0.0003 pt on the imaginary axes, so a tolerance of 0.0003 axis units is about the size of the file's own rounding.
@@ -164,7 +176,8 @@ cover the rest of the reproduction.
 | `replay.R` | the same in base R |
 | `checks.py` | the supporting observations |
 | `compare.csv` | published, generated and difference for every coordinate |
-| `requirements.txt` | `numpy` |
+| `make_overlays.py`, `overlays/` | draws the reproduced markers and generated values on Figure 5c (needs PyMuPDF and matplotlib) |
+| `requirements.txt` | `numpy`, `pymupdf`, `matplotlib` |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.R`, and the `compare.csv` they write |
 
 ## Run
@@ -173,6 +186,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py
 Rscript replay.R
 cd rngdetect_replay_kit && python replay.py && Rscript replay.R
 ```
